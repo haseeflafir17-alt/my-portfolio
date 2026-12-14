@@ -1,0 +1,158 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { isSupabaseConfigured } from '../../lib/supabase.js';
+import { isAdminAuthConfigured } from '../../lib/auth.js';
+
+const supabaseReady = isSupabaseConfigured();
+const authReady = isAdminAuthConfigured();
+---
+
+<MainLayout title="Admin Dashboard | Haseef Lafeer" description="Private admin dashboard (setup required).">
+  <main class="admin-page">
+    <div class="admin-wrap">
+      <p class="admin-kicker">Private Area</p>
+      <h1 class="admin-title">Admin Dashboard</h1>
+      <p class="admin-lead">
+        This page is a prepared placeholder for a future private admin dashboard.
+        It is <strong>not connected</strong> to a database or authentication system yet.
+      </p>
+
+      <div class="admin-card">
+        <h2 class="admin-card-title">Setup status</h2>
+        <ul class="status-list">
+          <li class="status-item">
+            <span class:list={['status-dot', supabaseReady ? 'ok' : 'pending']}></span>
+            <span><strong>Supabase:</strong> {supabaseReady ? 'Environment variables detected (client integration still required).' : 'Not configured.'}</span>
+          </li>
+          <li class="status-item">
+            <span class:list={['status-dot', authReady ? 'ok' : 'pending']}></span>
+            <span><strong>Authentication:</strong> {authReady ? 'Configuration detected (auth flow still required).' : 'Not configured.'}</span>
+          </li>
+          <li class="status-item">
+            <span class="status-dot pending"></span>
+            <span><strong>Admin CRUD:</strong> Not implemented (planned).</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="admin-card">
+        <h2 class="admin-card-title">Planned features</h2>
+        <ul class="feature-list">
+          <li>Admin login (Supabase Auth, no public registration)</li>
+          <li>Add, edit, and delete projects</li>
+          <li>Add, edit, and delete certificates</li>
+          <li>Manage skills and categories</li>
+          <li>Update education entries</li>
+          <li>Manage achievements</li>
+          <li>Update About Me content</li>
+          <li>Update social media links and contact details</li>
+          <li>Upload/replace CV PDF</li>
+        </ul>
+      </div>
+
+      <div class="admin-card">
+        <h2 class="admin-card-title">Required setup (when ready)</h2>
+        <ol class="setup-list">
+          <li>Create a Supabase project and enable Email/Password auth.</li>
+          <li>Create an admin user manually (do not enable public sign-up).</li>
+          <li>Install the client: <code>npm install @supabase/supabase-js</code>.</li>
+          <li>Copy <code>.env.example</code> to <code>.env</code> and set Supabase keys.</li>
+          <li>Create database tables with Row Level Security (RLS).</li>
+          <li>Allow public read access only for public portfolio content.</li>
+          <li>Restrict write access to authenticated admin users.</li>
+          <li>Implement server-side/admin route protection before using in production.</li>
+        </ol>
+        <p class="admin-note">See <code>docs/ADMIN_DASHBOARD_PLAN.md</code> for the recommended data model and security notes.</p>
+      </div>
+
+      <p class="admin-back"><a href="/">&#8592; Back to portfolio</a></p>
+    </div>
+  </main>
+</MainLayout>
+
+<style>
+  .admin-page {
+    min-height: 100vh;
+    padding: 72px 24px;
+    background: var(--bg);
+  }
+  .admin-wrap {
+    width: min(100%, 860px);
+    margin: 0 auto;
+  }
+  .admin-kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .admin-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--heading);
+    margin-bottom: 14px;
+  }
+  .admin-lead {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    max-width: 700px;
+  }
+  .admin-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .admin-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 16px;
+  }
+  .status-list, .feature-list, .setup-list {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .status-list { list-style: none; padding-left: 0; }
+  .status-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+  }
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+    background: #d4a24a;
+  }
+  .status-dot.ok { background: #3a9a6a; }
+  .status-dot.pending { background: #d4a24a; }
+  .feature-list li, .setup-list li { margin-bottom: 6px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .admin-note {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .admin-back { margin-top: 24px; }
+  .admin-back a { color: var(--accent); font-weight: 500; }
+</style>

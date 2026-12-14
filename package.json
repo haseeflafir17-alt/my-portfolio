@@ -1,0 +1,17 @@
+{
+  "name": "haseef-lafeer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio website for Haseef Lafeer - AI Undergraduate & Aspiring AI Engineer",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.7.10"
+  }
+}

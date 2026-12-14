@@ -1,0 +1,289 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { personal } from '../data/personal.js';
+
+const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Education', href: '#education' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Contact', href: '#contact' }
+];
+---
+
+<header class="site-header" id="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label={`${personal.fullName} - Home`}>
+      <span class="brand-mark" aria-hidden="true">HL</span>
+      <span class="brand-name">{personal.fullName}</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-controls="nav-menu"
+      aria-expanded="false"
+    >
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {navLinks.map((link) => (
+          <li><a class="nav-link" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-actions">
+        <ThemeToggle />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .site-header.scrolled {
+    border-bottom-color: var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .nav-wrap {
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 10px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--heading);
+    flex-shrink: 0;
+    z-index: 5;
+  }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent) 0%, #3a8f9a 100%);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.01em;
+  }
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-link {
+    display: inline-block;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color var(--transition), background-color var(--transition);
+    position: relative;
+  }
+  .nav-link:hover {
+    color: var(--heading);
+    background: var(--accent-soft);
+  }
+  .nav-link.active {
+    color: var(--accent);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    margin-left: 6px;
+  }
+
+  /* Hamburger */
+  .menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 5;
+    margin-left: auto;
+  }
+  .menu-toggle:hover {
+    border-color: var(--accent);
+  }
+  .menu-bar {
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.25s ease;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 1120px) {
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .nav-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 12px;
+      right: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hover);
+      padding: 18px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      display: none;
+    }
+    .nav-menu.open {
+      display: flex;
+    }
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .nav-link {
+      display: block;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+    }
+    .nav-actions {
+      margin-left: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-actions :global(.theme-toggle) {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand-name {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('nav-menu');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+
+  function setMenu(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu?.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setMenu(!isOpen);
+  });
+
+  // Close menu when a nav link is clicked
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Close menu on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    if (!header?.contains(target) && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+    }
+  });
+
+  // Header scroll state
+  function onScroll() {
+    header?.classList.toggle('scrolled', window.scrollY > 10);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Active nav link on scroll
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href') || ''))
+    .filter((el): el is Element => Boolean(el));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+</script>

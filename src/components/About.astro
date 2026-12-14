@@ -1,0 +1,173 @@
+---
+import { about } from '../data/about.js';
+---
+
+<section class="section section-alt" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-kicker">About</p>
+      <h2 class="section-title" id="about-heading">{about.heading}</h2>
+      <p class="section-description">
+        A brief introduction to my background, interests, and the direction I am working toward.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="about-lead">{about.intro}</p>
+        {about.paragraphs.map((para) => (
+          <p class="about-para">{para}</p>
+        ))}
+
+        <div class="about-interests">
+          <h3 class="subheading">Areas of Interest</h3>
+          <div class="interest-tags">
+            {about.interests.map((item) => (
+              <span class="tag">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="about-panel reveal reveal-delay-2">
+        <div class="panel-card card">
+          <h3 class="panel-title">At a Glance</h3>
+          <dl class="detail-list">
+            {about.highlights.map((item) => (
+              <div class="detail-row">
+                <dt class="detail-label">{item.label}</dt>
+                <dd class="detail-value">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="panel-note">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <p>I am continuously learning and building my skills through study and practice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .about-lead {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .about-para {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .about-interests {
+    margin-top: 30px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .subheading {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--heading);
+    margin-bottom: 16px;
+  }
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .panel-card {
+    padding: 32px;
+  }
+  .panel-card:hover {
+    transform: none;
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--heading);
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .detail-row:last-of-type {
+    border-bottom: none;
+  }
+  .detail-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    flex-shrink: 0;
+  }
+  .detail-value {
+    font-size: 0.92rem;
+    color: var(--heading);
+    text-align: right;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .panel-note {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .panel-note svg {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .panel-note p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 600px) {
+    .panel-card {
+      padding: 24px;
+    }
+    .detail-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-value {
+      text-align: left;
+    }
+  }
+</style>
