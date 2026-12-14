@@ -17,3 +17,5 @@ Thumbs.db
 # Editor files
 .vscode/*
 !.vscode/extensions.json
+
+/public/certificates/Transcript - haseefml-3613 _ Microsoft Learn.pdf
