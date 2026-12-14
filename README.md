@@ -21,3 +21,7 @@ University of Moratuwa
 ## Project Status
 
 Currently under development.
+
+## Development
+
+This portfolio is being developed using VS Code, Git, GitHub and OpenCode.
